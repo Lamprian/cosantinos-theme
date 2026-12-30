@@ -92,6 +92,12 @@ To omit contact entirely, remove the contact section and its navigation link. Th
 
 For direct CSS edits, use the two files in `assets/css/`. The footer text is inside `.dedication` in `index.html`. The small red heart is an inline SVG with its fill set by `.heart` in `main.css`. The heart is decorative so assistive technology reads the dedication once.
 
+### Footer links
+
+The six social icons appear on the left, with the dedication on the right. At widths of 1000px or less, the icons sit above the dedication. In the footer of `index.html`, replace each `href="#"` with the full URL of the corresponding social profile. Remove the entire `<li>` for any profile you do not use. The icons are stored locally in `assets/icons/` and retain their [license](assets/icons/LICENSE.txt).
+
+### Optional SCSS build
+
 If you prefer SCSS, work in `assets/sass/` and compile with Dart Sass from the folder containing `index.html`.
 
 ```sh

@@ -1,17 +1,58 @@
-/* Footer: the heart is decorative. The dedication remains plain text. */
+/* Footer: social links on the left and the dedication on the right. */
+
 #footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1em;
     margin: 0;
-    padding: 1.65rem 0.75rem;
+    line-height: 1em;
+    padding: 1.5em;
     background: #39454b;
     color: #fff;
-    text-align: center;
-    line-height: 1.5;
+}
+
+#footer .icons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    gap: 0.25em;
+    list-style: none;
+}
+
+#footer .social {
+    display: grid;
+    place-items: center;
+    width: 2em;
+    height: 2em;
+    text-decoration: none;
+}
+
+#footer .social img {
+    width: 1em;
+    height: 1em;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+    opacity: 0.6;
+}
+
+#footer .social:hover img,
+#footer .social:focus-visible img {
+    opacity: 1;
+}
+
+#footer .social:focus-visible {
+    outline-color: white;
 }
 
 #footer .dedication {
     margin: 0;
     font-weight: 400;
     font-size: 1rem;
+    line-height: 1.5;
 }
 
 .heart {
@@ -19,6 +60,27 @@
     margin-left: 0.18rem;
     vertical-align: -0.07em;
     fill: #ff414b;
+}
+
+/* Stack the two groups at the original tablet breakpoint. */
+@media screen and (max-width: 1000px) {
+    #footer {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        padding: 2em 1em;
+        line-height: 1.5;
+    }
+
+    #footer .social {
+        width: 44px;
+        height: 44px;
+    }
+
+    #footer .social img {
+        width: 21px;
+        height: 21px;
+    }
 }
 
 /* Intro */
