@@ -1,0 +1,158 @@
+<!DOCTYPE HTML>
+<!-- Cosantinos Theme | Author: A.Lamprianidis -->
+<html lang="en">
+    <head>
+        <title>Cosantinos Theme</title>
+        <meta name="author" content="A.Lamprianidis" />
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content="Cosantinos Theme is a responsive one-page portfolio with full-screen sections, a photo gallery and a contact form." />
+        <meta name="theme-color" content="#39454b" />
+        <meta property="og:title" content="Cosantinos Theme" />
+        <meta property="og:type" content="website" />
+        <meta property="og:description" content="Explore the portfolio, learn about my work and get in touch." />
+        <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+        <link rel="preload" href="images/intro.webp" as="image" fetchpriority="high" />
+        <link rel="stylesheet" href="assets/css/main.css" />
+        <link rel="stylesheet" href="assets/css/interface.css" />
+        <script defer src="assets/js/main.js"></script>
+    </head>
+    <body>
+
+        <!-- Navigation links use the same IDs as the sections below. -->
+        <header id="header">
+            <h1>Cosantinos Theme</h1>
+            <button type="button" class="menu-toggle" hidden aria-controls="navigation" aria-expanded="false" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav id="navigation" aria-label="Main">
+                <ul>
+                    <li><a href="#intro">Intro</a></li>
+                    <li><a href="#one">What I Do</a></li>
+                    <li><a href="#two">Who I Am</a></li>
+                    <li><a href="#work">My Work</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <!-- The first background is preloaded in the document head. -->
+            <section id="intro" class="main style1 dark fullscreen">
+                <div class="content">
+                    <header>
+                        <h2>Cosantinos</h2>
+                    </header>
+                    <p>A one-page theme for your portfolio.<br />
+                        Share your story, show your work and invite people to get in touch.</p>
+                    <footer>
+                        <a href="#one" class="button style2 down">More</a>
+                    </footer>
+                </div>
+            </section>
+
+            <!-- Services: keep the ID in sync with the navigation link. -->
+            <section id="one" class="main style2 right dark fullscreen">
+                <div class="content box style2">
+                    <header>
+                        <h2>What I Do</h2>
+                    </header>
+                    <p>Describe the work you do and who you help. Give one example of a problem you solved and explain what changed for the people who use your work.</p>
+                </div>
+                <a href="#two" class="button style2 down anchored">Next</a>
+            </section>
+
+            <!-- About -->
+            <section id="two" class="main style2 left dark fullscreen">
+                <div class="content box style2">
+                    <header>
+                        <h2>Who I Am</h2>
+                    </header>
+                    <p>Introduce yourself in a few sentences. Tell visitors how you got started, what you enjoy making and what you want to explore next.</p>
+                </div>
+                <a href="#work" class="button style2 down anchored">Next</a>
+            </section>
+
+            <!-- Work -->
+            <section id="work" class="main style3 primary">
+                <div class="content">
+                    <header>
+                        <h2>My Work</h2>
+                        <p>Choose a project to see it up close. Use the arrows to browse the collection or swipe on a touch screen.</p>
+                    </header>
+
+                    <!-- Link each thumbnail to its full image. Its alt text becomes the caption. -->
+                    <div class="gallery">
+                        <article class="from-left">
+                            <a href="images/fulls/01.webp" class="image fit"><img src="images/thumbs/01.webp" alt="Slate blue and warm gray" width="440" height="276" loading="lazy" decoding="async" /></a>
+                        </article>
+                        <article class="from-right">
+                            <a href="images/fulls/02.webp" class="image fit"><img src="images/thumbs/02.webp" alt="Rose and twilight blue" width="440" height="276" loading="lazy" decoding="async" /></a>
+                        </article>
+                        <article class="from-left">
+                            <a href="images/fulls/03.webp" class="image fit"><img src="images/thumbs/03.webp" alt="Olive and amber" width="440" height="276" loading="lazy" decoding="async" /></a>
+                        </article>
+                        <article class="from-right">
+                            <a href="images/fulls/04.webp" class="image fit"><img src="images/thumbs/04.webp" alt="Pale gray and coral" width="440" height="276" loading="lazy" decoding="async" /></a>
+                        </article>
+                        <article class="from-left">
+                            <a href="images/fulls/05.webp" class="image fit"><img src="images/thumbs/05.webp" alt="Soft blue and sage" width="440" height="277" loading="lazy" decoding="async" /></a>
+                        </article>
+                        <article class="from-right">
+                            <a href="images/fulls/06.webp" class="image fit"><img src="images/thumbs/06.webp" alt="Gold and violet" width="440" height="277" loading="lazy" decoding="async" /></a>
+                        </article>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Contact -->
+            <section id="contact" class="main style3 secondary">
+                <div class="content">
+                    <header>
+                        <h2>Say Hello.</h2>
+                        <p>Have a project in mind? Tell me a little about it.</p>
+                    </header>
+                    <div class="box">
+                        <!-- Set data-recipient for email drafts or add an action URL for server delivery. -->
+                        <form method="post" data-recipient="">
+                            <div class="fields">
+                                <div class="field half"><input type="text" name="name" placeholder="Name" aria-label="Name" autocomplete="name" maxlength="100" required /></div>
+                                <div class="field half"><input type="email" name="email" placeholder="Email" aria-label="Email" autocomplete="email" maxlength="254" required /></div>
+                                <div class="field"><textarea name="message" placeholder="Message" aria-label="Message" autocomplete="off" maxlength="3000" required rows="6"></textarea></div>
+                            </div>
+                            <ul class="actions special">
+                                <li><input type="submit" value="Send Message" disabled /></li>
+                            </ul>
+                            <p class="form-note" role="status">This demo form does not send messages.</p>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Keep the dedication readable even when decorative graphics are hidden. -->
+        <footer id="footer">
+            <p class="dedication">
+                Made with love for Konstantinos
+                <svg class="heart" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M12 21.3 10.55 20C5.4 15.4 2 12.35 2 8.55 2 5.45 4.45 3 7.55 3 9.3 3 11 3.8 12 5.1 13 3.8 14.7 3 16.45 3 19.55 3 22 5.45 22 8.55 22 12.35 18.6 15.4 13.45 20Z" />
+                </svg>
+            </p>
+        </footer>
+
+        <!-- A single native dialog is shared by all gallery images. -->
+        <dialog class="lightbox" aria-label="Image gallery">
+            <figure>
+                <div class="stage">
+                    <img alt="" />
+                    <button class="close" type="button" aria-label="Close" autofocus>&times;</button>
+                    <button class="prev" type="button" aria-label="Previous image">&lsaquo;</button>
+                    <button class="next" type="button" aria-label="Next image">&rsaquo;</button>
+                </div>
+                <figcaption aria-live="polite"></figcaption>
+            </figure>
+        </dialog>
+    </body>
+</html>

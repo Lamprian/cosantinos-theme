@@ -1,0 +1,233 @@
+/* Cosantinos Theme | Author: A.Lamprianidis | Navigation, accessibility and gallery controls */
+body {
+    --header: 3em;
+    overflow-wrap: anywhere;
+}
+
+.main {
+    scroll-margin-top: var(--header);
+    overflow: clip;
+}
+
+.image img {
+    height: auto;
+}
+
+#header nav a:hover {
+    color: #43724a;
+}
+
+:focus-visible {
+    outline: 3px solid #2177aa;
+    outline-offset: 3px;
+}
+
+.dark :focus-visible, .lightbox :focus-visible {
+    outline-color: white;
+}
+
+.gallery a:focus-visible {
+    outline-offset: -4px;
+    outline-color: white;
+}
+
+#contact input:disabled {
+    cursor: not-allowed;
+    background: #e4e9e5;
+    color: #44524b;
+}
+
+.form-note {
+    margin: -1em 0 0;
+    font-size: 0.85em;
+}
+
+/* Separate navigation controls from the contact form button styles. */
+#header .menu-toggle, .lightbox button {
+    display: grid;
+    place-content: center;
+    border: 0;
+    padding: 0;
+    position: absolute;
+    line-height: 1;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+}
+
+#header .menu-toggle {
+    right: 0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    gap: 5px;
+    background: transparent;
+}
+
+#header .menu-toggle[hidden] {
+    display: none;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 23px;
+    height: 2px;
+    background: #39454b;
+}
+
+.expanded .menu-toggle span:first-child {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.expanded .menu-toggle span:nth-child(2) {
+    visibility: hidden;
+}
+
+.expanded .menu-toggle span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 736px), (pointer: coarse) {
+    #intro, #one, #two {
+        background-attachment: scroll;
+    }
+}
+
+@media (max-width: 736px) {
+    body {
+        --header: 3em;
+        padding-top: var(--header);
+    }
+
+    #header, #header h1 {
+        height: var(--header);
+        line-height: var(--header);
+    }
+
+    #header.expanded nav {
+        display: block;
+        inset: 100% 0 auto;
+        height: auto;
+        max-height: calc(100dvh - var(--header));
+        overflow-y: auto;
+        background: white;
+        box-shadow: 0 12px 20px rgb(0 0 0 / 12%);
+    }
+
+    #header nav ul li {
+        display: block;
+        margin: 0;
+        font-size: 1em;
+        text-align: center;
+        border-top: 1px solid #e5e6e7;
+    }
+
+    .main.style1 .content {
+        max-width: 32em;
+    }
+}
+
+/* Display the selected image in a native modal dialog. */
+html.gallery-open {
+    overflow: hidden;
+}
+
+.lightbox {
+    padding: 0;
+    border: 0;
+    color: #39454b;
+    max-width: 96vw;
+    max-height: 96vh;
+    max-height: 96dvh;
+    box-shadow: 0 16px 70px rgb(0 0 0 / 25%);
+}
+
+.lightbox::backdrop {
+    background: rgb(31 35 40 / 72%);
+}
+
+.lightbox .stage {
+    position: relative;
+    background: #20252a;
+    min-width: min(230px, 96vw);
+    min-height: 9rem;
+    display: grid;
+    place-items: center;
+}
+
+.lightbox img {
+    display: block;
+    max-width: 96vw;
+    max-height: calc(96vh - 4rem);
+    max-height: calc(96dvh - 4rem);
+    touch-action: pan-y pinch-zoom;
+}
+
+.lightbox figcaption {
+    padding: 0.75em;
+    text-align: center;
+    font-size: 0.9em;
+    line-height: 1.4;
+}
+
+.lightbox button {
+    background: rgb(22 29 32 / 55%);
+    color: white;
+    font: 300 2.2rem/1 "Source Sans 3", sans-serif;
+    cursor: pointer;
+}
+
+.lightbox button:hover {
+    background: rgb(22 29 32 / 85%);
+}
+
+.lightbox .close {
+    top: 10px;
+    right: 10px;
+    z-index: 1;
+}
+
+.lightbox .prev, .lightbox .next {
+    top: calc(50% - 22px);
+}
+
+.lightbox .prev { left: 10px; }
+.lightbox .next { right: 10px; }
+
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+
+    .lightbox[open], #intro > .content, #header.expanded nav {
+        animation: appear 350ms ease-out;
+    }
+
+    @keyframes appear {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+@media print {
+    #header, .down { display: none !important; }
+    .inactive > .content, .gallery.inactive article, #contact.inactive .box {
+        transform: none !important;
+        opacity: 1 !important;
+    }
+}
+
+/* Keep the longer wordmark on one line on compact screens. */
+.main.style1 h2 {
+    font-size: clamp(2.4rem, 10.5vw, 4.25em);
+}
+
+@media (max-width: 736px) {
+    .main.style1 h2 {
+        font-size: clamp(2.35rem, 11vw, 3.2rem);
+    }
+}

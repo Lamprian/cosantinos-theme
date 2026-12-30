@@ -1,0 +1,83 @@
+/* Footer: the heart is decorative. The dedication remains plain text. */
+#footer {
+    margin: 0;
+    padding: 1.65rem 0.75rem;
+    background: #39454b;
+    color: #fff;
+    text-align: center;
+    line-height: 1.5;
+}
+
+#footer .dedication {
+    margin: 0;
+    font-weight: 400;
+    font-size: 1rem;
+}
+
+.heart {
+    display: inline-block;
+    margin-left: 0.18rem;
+    vertical-align: -0.07em;
+    fill: #ff414b;
+}
+
+/* Intro */
+
+#intro {
+    background: url("images/overlay.png"), url("../../images/intro.webp");
+    background-size: 256px 256px, cover;
+    background-attachment: fixed, fixed;
+    background-position: top left, bottom center;
+    background-repeat: repeat, no-repeat;
+}
+
+/* One */
+
+#one {
+    background: url("images/overlay.png"), url("../../images/one.webp");
+    background-size: 256px 256px, cover;
+    background-attachment: fixed, fixed;
+    background-position: top left, center center;
+}
+
+/* Two */
+
+#two {
+    background: url("images/overlay.png"), url("../../images/two.webp");
+    background-size: 256px 256px, cover;
+    background-attachment: fixed, fixed;
+    background-position: top left, center center;
+}
+
+/* Contact */
+
+#contact {
+    overflow: hidden;
+    padding-bottom: 0;
+}
+
+#contact .box {
+    transition: transform 1s ease;
+    transform: translateY(0);
+    position: relative;
+}
+
+#contact.inactive .box {
+    transform: translateY(100%);
+}
+
+@media screen and (max-width: 736px) {
+
+    #contact .box {
+        padding: 1.5em 1.5em 2em 1.5em;
+    }
+
+}
+
+@media screen and (max-width: 480px) {
+
+    #contact .box {
+        padding: 1em 1em 2em 1em;
+    }
+
+}
